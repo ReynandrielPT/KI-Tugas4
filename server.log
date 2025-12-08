@@ -1540,3 +1540,271 @@ Accept-Encoding: identity
 Host: 127.0.0.1:8002
 User-Agent: Python-urllib/3.12
 Connection: close
+2025-12-08 08:39:09 [IN]
+GET /recv?client=__probe__&wait=0 HTTP/1.1
+Accept-Encoding: identity
+Host: 127.0.0.1:8002
+User-Agent: Python-urllib/3.13
+Connection: close
+2025-12-08 08:39:09 [OUT]
+HTTP/1.1 204 No Content
+Content-Type: text/plain
+Content-Length: 0
+Connection: close
+2025-12-08 08:39:09 [IN]
+POST /register HTTP/1.1
+Accept-Encoding: identity
+Content-Length: 299
+Host: 127.0.0.1:8002
+User-Agent: Python-urllib/3.13
+Content-Type: application/json
+Connection: close
+
+{"id": "bob", "pub": {"n": "44580d6e1467ba34916ac99e2d28c1867e18890affab297bb004a96e4a7ba162bb12db02c621796df18f330b87800b070746c7d859d03c544204ddd50121435854964ffd22f664664e7810ecc610e0651fca7e805d33b2e86d16601c27b2675807d99c1b29a8c444af4529e5e4afa608083930602f6e34a17be1b024e643226f", "e": 65537}}
+2025-12-08 08:39:09 [OUT]
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 12
+Connection: close
+
+{"ok": true}
+2025-12-08 08:39:09 [IN]
+GET /recv?client=bob&wait=30 HTTP/1.1
+Accept-Encoding: identity
+Host: 127.0.0.1:8002
+User-Agent: Python-urllib/3.13
+Connection: close
+2025-12-08 08:39:09 [IN]
+POST /send HTTP/1.1
+Accept-Encoding: identity
+Content-Length: 606
+Host: 127.0.0.1:8002
+User-Agent: Python-urllib/3.13
+Content-Type: application/json
+Connection: close
+
+{"from": "bob", "to": "alice", "type": "pub", "msg": "{\"n\": \"44580d6e1467ba34916ac99e2d28c1867e18890affab297bb004a96e4a7ba162bb12db02c621796df18f330b87800b070746c7d859d03c544204ddd50121435854964ffd22f664664e7810ecc610e0651fca7e805d33b2e86d16601c27b2675807d99c1b29a8c444af4529e5e4afa608083930602f6e34a17be1b024e643226f\", \"e\": 65537}", "sig": "200838d4036c59920a3b6fcc06859a4548d1a93db80e87d12f359a38403e1d7aa7865b99436a667a73eb0cbfa8f56ffab93e46da3dfc0e1ffdda8ebff83ccf1363a88f0f4bb82472f598c7405b96975d6040
+2025-12-08 08:39:09 [RECV] from=bob to=alice bytes=138 msg={"n": "44580d6e1467ba34916ac99e2d28c1867e18890affab297bb004a96e4a7ba162bb12db02c621796df18f330b87800b070746c7d859d03c544204ddd50121435854964ffd22f664664e7810ecc610e0651fca7e805d33b2e86d16601c27b2675807d99c1b29a8c444af4529e5e4afa608083930602f6e34a17be1b024e643226f", "e": 65537}
+2025-12-08 08:39:09 [OUT]
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 16
+Connection: close
+
+{"queued": true}
+2025-12-08 08:39:09 [OUT]
+HTTP/1.1 204 No Content
+Content-Type: text/plain
+Content-Length: 0
+Connection: close
+2025-12-08 08:39:09 [IN]
+GET /pub?client=alice HTTP/1.1
+Accept-Encoding: identity
+Host: 127.0.0.1:8002
+User-Agent: Python-urllib/3.13
+Connection: close
+2025-12-08 08:39:10 [OUT]
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+Content-Length: 2
+Connection: close
+
+{}
+2025-12-08 08:39:10 [IN]
+GET /recv?client=bob&wait=30 HTTP/1.1
+Accept-Encoding: identity
+Host: 127.0.0.1:8002
+User-Agent: Python-urllib/3.13
+Connection: close
+2025-12-08 08:39:17 [IN]
+GET /recv?client=__probe__&wait=0 HTTP/1.1
+Accept-Encoding: identity
+Host: 127.0.0.1:8002
+User-Agent: Python-urllib/3.13
+Connection: close
+2025-12-08 08:39:17 [OUT]
+HTTP/1.1 204 No Content
+Content-Type: text/plain
+Content-Length: 0
+Connection: close
+2025-12-08 08:39:17 [IN]
+POST /register HTTP/1.1
+Accept-Encoding: identity
+Content-Length: 301
+Host: 127.0.0.1:8002
+User-Agent: Python-urllib/3.13
+Content-Type: application/json
+Connection: close
+
+{"id": "alice", "pub": {"n": "730ef7d7fda04aadf7b33353ce6b28c26f3dbcbf3a5805fbc9e535447adb9bcb9145dbcc03b7af51d2e43f523038ecd78fbd6a49a6443645f5c509d3cdcba1492d05f6e2e9f428aa69c90accf843911375464d65ba7a22f5ca4443a9dd372c5bf79b0c5a67db32675b0674d14dedd0ca3ba405c70dc5d7dcda791d5d12faaccf", "e": 65537}}
+2025-12-08 08:39:17 [OUT]
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 12
+Connection: close
+
+{"ok": true}
+2025-12-08 08:39:17 [IN]
+GET /recv?client=alice&wait=30 HTTP/1.1
+Accept-Encoding: identity
+Host: 127.0.0.1:8002
+User-Agent: Python-urllib/3.13
+Connection: close
+2025-12-08 08:39:17 [SEND] to=alice from=bob bytes=138 msg={"n": "44580d6e1467ba34916ac99e2d28c1867e18890affab297bb004a96e4a7ba162bb12db02c621796df18f330b87800b070746c7d859d03c544204ddd50121435854964ffd22f664664e7810ecc610e0651fca7e805d33b2e86d16601c27b2675807d99c1b29a8c444af4529e5e4afa608083930602f6e34a17be1b024e643226f", "e": 65537}
+2025-12-08 08:39:17 [OUT]
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 591
+Connection: close
+
+{"from": "bob", "msg": "{\"n\": \"44580d6e1467ba34916ac99e2d28c1867e18890affab297bb004a96e4a7ba162bb12db02c621796df18f330b87800b070746c7d859d03c544204ddd50121435854964ffd22f664664e7810ecc610e0651fca7e805d33b2e86d16601c27b2675807d99c1b29a8c444af4529e5e4afa608083930602f6e34a17be1b024e643226f\", \"e\": 65537}", "type": "pub", "sig": "200838d4036c59920a3b6fcc06859a4548d1a93db80e87d12f359a38403e1d7aa7865b99436a667a73eb0cbfa8f56ffab93e46da3dfc0e1ffdda8ebff83ccf1363a88f0f4bb82472f598c7405b96975d60401c817e83f896f93
+2025-12-08 08:39:17 [IN]
+POST /send HTTP/1.1
+Accept-Encoding: identity
+Content-Length: 606
+Host: 127.0.0.1:8002
+User-Agent: Python-urllib/3.13
+Content-Type: application/json
+Connection: close
+
+{"from": "alice", "to": "bob", "type": "pub", "msg": "{\"n\": \"730ef7d7fda04aadf7b33353ce6b28c26f3dbcbf3a5805fbc9e535447adb9bcb9145dbcc03b7af51d2e43f523038ecd78fbd6a49a6443645f5c509d3cdcba1492d05f6e2e9f428aa69c90accf843911375464d65ba7a22f5ca4443a9dd372c5bf79b0c5a67db32675b0674d14dedd0ca3ba405c70dc5d7dcda791d5d12faaccf\", \"e\": 65537}", "sig": "0af921467b1972f31e4ca254bd821d4af35c788a6d98dabfd947d3f781e10d375f2238ee7e15d0a51f7be5049af1796db88f8230ec18c037c682f31eaa7293c0df040325e1704cbc352c4f6dee9942982dc3
+2025-12-08 08:39:17 [RECV] from=alice to=bob bytes=138 msg={"n": "730ef7d7fda04aadf7b33353ce6b28c26f3dbcbf3a5805fbc9e535447adb9bcb9145dbcc03b7af51d2e43f523038ecd78fbd6a49a6443645f5c509d3cdcba1492d05f6e2e9f428aa69c90accf843911375464d65ba7a22f5ca4443a9dd372c5bf79b0c5a67db32675b0674d14dedd0ca3ba405c70dc5d7dcda791d5d12faaccf", "e": 65537}
+2025-12-08 08:39:17 [SEND] to=bob from=alice bytes=138 msg={"n": "730ef7d7fda04aadf7b33353ce6b28c26f3dbcbf3a5805fbc9e535447adb9bcb9145dbcc03b7af51d2e43f523038ecd78fbd6a49a6443645f5c509d3cdcba1492d05f6e2e9f428aa69c90accf843911375464d65ba7a22f5ca4443a9dd372c5bf79b0c5a67db32675b0674d14dedd0ca3ba405c70dc5d7dcda791d5d12faaccf", "e": 65537}
+2025-12-08 08:39:17 [OUT]
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 16
+Connection: close
+
+{"queued": true}
+2025-12-08 08:39:17 [OUT]
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 593
+Connection: close
+
+{"from": "alice", "msg": "{\"n\": \"730ef7d7fda04aadf7b33353ce6b28c26f3dbcbf3a5805fbc9e535447adb9bcb9145dbcc03b7af51d2e43f523038ecd78fbd6a49a6443645f5c509d3cdcba1492d05f6e2e9f428aa69c90accf843911375464d65ba7a22f5ca4443a9dd372c5bf79b0c5a67db32675b0674d14dedd0ca3ba405c70dc5d7dcda791d5d12faaccf\", \"e\": 65537}", "type": "pub", "sig": "0af921467b1972f31e4ca254bd821d4af35c788a6d98dabfd947d3f781e10d375f2238ee7e15d0a51f7be5049af1796db88f8230ec18c037c682f31eaa7293c0df040325e1704cbc352c4f6dee9942982dc3d626ed972acc0
+2025-12-08 08:39:17 [IN]
+GET /recv?client=bob&wait=30 HTTP/1.1
+Accept-Encoding: identity
+Host: 127.0.0.1:8002
+User-Agent: Python-urllib/3.13
+Connection: close
+2025-12-08 08:39:17 [IN]
+POST /send HTTP/1.1
+Accept-Encoding: identity
+Content-Length: 591
+Host: 127.0.0.1:8002
+User-Agent: Python-urllib/3.13
+Content-Type: application/json
+Connection: close
+
+{"from": "alice", "to": "bob", "type": "keyx", "msg": "08dd64e37b6b7fd3c9f4f4ca6d35bd938c81fd019a0bedf4e82dd85f32c942aa1014fdbfe37dc928d9939426efcc2ea4992f995c942cc79d03a2379936baa659cf2ca831c4ecd92151dcae3c3cf7ac3a7b7fafbe6396a9bad1f0c93f3e18931bd5a7b80d4bf6b798ca4d06af948dd16aacad67d32e09276b23c42255e10be983", "size": 8, "sig": "5821186c92d242f301760800bb24900d27d21f8a4d346925744f2a71d6918bff42e1cb1a208e774e8424cb676c6d3de12c1a209f4fbb221eadf9040957d9972aa1d784d74ec6d5afbec09ce04fc360634e2e5fddf87dc8dfbff
+2025-12-08 08:39:17 [RECV] from=alice to=bob bytes=128 msg=08dd64e37b6b7fd3c9f4f4ca6d35bd938c81fd019a0bedf4e82dd85f32c942aa1014fdbfe37dc928d9939426efcc2ea4992f995c942cc79d03a2379936baa659cf2ca831c4ecd92151dcae3c3cf7ac3a7b7fafbe6396a9bad1f0c93f3e18931bd5a7b80d4bf6b798ca4d06af948dd16aacad67d32e09276b23c42255e10be983
+2025-12-08 08:39:17 [SEND] to=bob from=alice bytes=128 msg=08dd64e37b6b7fd3c9f4f4ca6d35bd938c81fd019a0bedf4e82dd85f32c942aa1014fdbfe37dc928d9939426efcc2ea4992f995c942cc79d03a2379936baa659cf2ca831c4ecd92151dcae3c3cf7ac3a7b7fafbe6396a9bad1f0c93f3e18931bd5a7b80d4bf6b798ca4d06af948dd16aacad67d32e09276b23c42255e10be983
+2025-12-08 08:39:17 [OUT]
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 16
+Connection: close
+
+{"queued": true}
+2025-12-08 08:39:17 [OUT]
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 578
+Connection: close
+
+{"from": "alice", "msg": "08dd64e37b6b7fd3c9f4f4ca6d35bd938c81fd019a0bedf4e82dd85f32c942aa1014fdbfe37dc928d9939426efcc2ea4992f995c942cc79d03a2379936baa659cf2ca831c4ecd92151dcae3c3cf7ac3a7b7fafbe6396a9bad1f0c93f3e18931bd5a7b80d4bf6b798ca4d06af948dd16aacad67d32e09276b23c42255e10be983", "type": "keyx", "size": 8, "sig": "5821186c92d242f301760800bb24900d27d21f8a4d346925744f2a71d6918bff42e1cb1a208e774e8424cb676c6d3de12c1a209f4fbb221eadf9040957d9972aa1d784d74ec6d5afbec09ce04fc360634e2e5fddf87dc8dfbff443497bb93945
+2025-12-08 08:39:17 [IN]
+GET /recv?client=alice&wait=30 HTTP/1.1
+Accept-Encoding: identity
+Host: 127.0.0.1:8002
+User-Agent: Python-urllib/3.13
+Connection: close
+2025-12-08 08:39:17 [IN]
+GET /recv?client=bob&wait=30 HTTP/1.1
+Accept-Encoding: identity
+Host: 127.0.0.1:8002
+User-Agent: Python-urllib/3.13
+Connection: close
+2025-12-08 08:39:20 [IN]
+POST /send HTTP/1.1
+Accept-Encoding: identity
+Content-Length: 354
+Host: 127.0.0.1:8002
+User-Agent: Python-urllib/3.13
+Content-Type: application/json
+Connection: close
+
+{"from": "alice", "to": "bob", "type": "text", "cipher": "fdd5736c91fd444c", "size": 4, "sig": "4a6f96dbd27e9df8693eede553768c647634f7febcdea39ab32c56ce6b14f13ea748764c066c40ee32d51b6b2add728e428d635321780f18ec4c609d8ffad5b0f46ea0a48a9251ed156e92ecbc1139e1323a2232e303bbbe045992fc197e48aad792840a16aae104c5b55950c3654fbe205c0700c268337a3aaf5ea3e2b0c48c"}
+2025-12-08 08:39:20 [RECV] from=alice to=bob bytes=8 msg=fdd5736c91fd444c
+2025-12-08 08:39:20 [SEND] to=bob from=alice bytes=8 msg=fdd5736c91fd444c
+2025-12-08 08:39:20 [OUT]
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 16
+Connection: close
+
+{"queued": true}
+2025-12-08 08:39:20 [OUT]
+HTTP/1.1 204 No Content
+Content-Type: text/plain
+Content-Length: 0
+Connection: close
+2025-12-08 08:39:20 [OUT]
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 338
+Connection: close
+
+{"from": "alice", "msg": "fdd5736c91fd444c", "type": "text", "size": 4, "sig": "4a6f96dbd27e9df8693eede553768c647634f7febcdea39ab32c56ce6b14f13ea748764c066c40ee32d51b6b2add728e428d635321780f18ec4c609d8ffad5b0f46ea0a48a9251ed156e92ecbc1139e1323a2232e303bbbe045992fc197e48aad792840a16aae104c5b55950c3654fbe205c0700c268337a3aaf5ea3e2b0c48c"}
+2025-12-08 08:39:20 [IN]
+GET /recv?client=bob&wait=30 HTTP/1.1
+Accept-Encoding: identity
+Host: 127.0.0.1:8002
+User-Agent: Python-urllib/3.13
+Connection: close
+2025-12-08 08:39:20 [IN]
+GET /recv?client=alice&wait=30 HTTP/1.1
+Accept-Encoding: identity
+Host: 127.0.0.1:8002
+User-Agent: Python-urllib/3.13
+Connection: close
+2025-12-08 08:39:24 [IN]
+POST /send HTTP/1.1
+Accept-Encoding: identity
+Content-Length: 323
+Host: 127.0.0.1:8002
+User-Agent: Python-urllib/3.13
+Content-Type: application/json
+Connection: close
+
+{"from": "bob", "to": "alice", "type": "bye", "msg": "", "sig": "4436e4d23d2a537aa802ce4161946f7048963e3cffaf3cd99a84fc859a23cf6e480fe09be6c87ca35a22eefc87ec8a3419f9952d5f5dc8bb8009cfaed7c448274ae1ebea47e253e3248b7fcce4a218d5f66a7a15c085a190b2b663fb1a57c22b1000e2925499641ffccc4b8fa487137e5632313ddbcc458950e28b6351db3ad4"}
+2025-12-08 08:39:24 [RECV] from=bob to=alice bytes=0 msg=
+2025-12-08 08:39:24 [SEND] to=alice from=bob bytes=0 msg=
+2025-12-08 08:39:24 [OUT]
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 16
+Connection: close
+
+{"queued": true}
+2025-12-08 08:39:24 [OUT]
+HTTP/1.1 204 No Content
+Content-Type: text/plain
+Content-Length: 0
+Connection: close
+2025-12-08 08:39:24 [OUT]
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 308
+Connection: close
+
+{"from": "bob", "msg": "", "type": "bye", "sig": "4436e4d23d2a537aa802ce4161946f7048963e3cffaf3cd99a84fc859a23cf6e480fe09be6c87ca35a22eefc87ec8a3419f9952d5f5dc8bb8009cfaed7c448274ae1ebea47e253e3248b7fcce4a218d5f66a7a15c085a190b2b663fb1a57c22b1000e2925499641ffccc4b8fa487137e5632313ddbcc458950e28b6351db3ad4"}
+2025-12-08 08:39:24 [IN]
+GET /recv?client=alice&wait=30 HTTP/1.1
+Accept-Encoding: identity
+Host: 127.0.0.1:8002
+User-Agent: Python-urllib/3.13
+Connection: close

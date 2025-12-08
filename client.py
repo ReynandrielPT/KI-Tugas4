@@ -1,10 +1,11 @@
-import socket, sys, json, threading, time, os, hashlib
+import socket, sys, json, threading, time, os
 from urllib.request import Request, urlopen
 from urllib.error import URLError
 from urllib.parse import urlparse
 from des_traditional import encrypt_ecb_bytes, decrypt_ecb_bytes
 import rsa_small
 from build_http import http_post_json, http_get
+from helper import SHA256
 
 SERVER_DEFAULT = 'http://127.0.0.1:8002'
 VERBOSE = False
@@ -129,7 +130,10 @@ def pub_fingerprint(p):
         data = json.dumps(ser, sort_keys=True).encode('utf-8')
     except Exception:
         data = repr(p).encode('utf-8')
-    return hashlib.sha256(data).hexdigest()[:16]
+        
+    hasher = SHA256()
+    hex_digest = hasher.update(data)
+    return hex_digest[:16]
 
 def main():
     base = SERVER_DEFAULT
@@ -188,8 +192,9 @@ def main():
             # Attach signature if we have our private key available
             try:
                 payload_bytes = _signature_payload_bytes(obj)
-                import hashlib as _hashlib
-                digest = _hashlib.sha256(payload_bytes).hexdigest()
+                
+                hasher = SHA256()
+                digest = hasher.update(payload_bytes)
                 sig = rsa_small.sign(payload_bytes, priv)
                 obj['sig'] = sig.hex()
                 # Show signing details on sender
@@ -237,7 +242,8 @@ def main():
             enc_key_bytes = rsa_small.encrypt(session_key, peer_pub)
             send_payload({'from': my_id, 'to': peer_id, 'type': 'keyx', 'msg': enc_key_bytes.hex(), 'size': len(session_key)})
             key_sent = True
-            sk_fp = hashlib.sha256(session_key).hexdigest()[:16]
+            hasher = SHA256()
+            sk_fp = hasher.update(session_key)[:16]
             peer_fp = peer_pub_fp or 'unknown'
             ui_print(f'[handshake] Sent encrypted session key (sk_fp={sk_fp}) using peer fp={peer_fp}', reprompt=False)
             
@@ -338,8 +344,7 @@ def main():
                                 'size': payload.get('size', ''),
                                 'msg': raw,
                             })
-                            import hashlib as _hashlib
-                            digest = _hashlib.sha256(payload_bytes).hexdigest()
+                            hasher = SHA256()
                             ok = False
                             if have_peer_pub and peer_pub and sender == peer_id:
                                 ok = rsa_small.verify(payload_bytes, sig, peer_pub)
@@ -386,8 +391,8 @@ def main():
                                 'size': payload.get('size', ''),
                                 'msg': raw,
                             })
-                            import hashlib as _hashlib
-                            digest = _hashlib.sha256(payload_bytes).hexdigest()
+                            hasher = SHA256()
+                            digest = hasher.update(payload_bytes)
                             ok = rsa_small.verify(payload_bytes, sig, peer_pub)
                             ui_print('[sig] Receiver canonical fields (keyx):', reprompt=False)
                             ui_print(f"  type={mtype}", reprompt=False)
@@ -408,7 +413,8 @@ def main():
                             if len(sk) == 8:
                                 session_key = sk
                                 session_established = True
-                                sk_fp = hashlib.sha256(session_key).hexdigest()[:16]
+                                hasher = SHA256()
+                                sk_fp = hasher.update(session_key)[:16]
                                 ui_print(f'[handshake] Session key established (sk_fp={sk_fp})', reprompt=False)
                                 flush_outgoing_queue()
                             else:
@@ -432,8 +438,8 @@ def main():
                                 'size': payload.get('size', ''),
                                 'cipher': raw,
                             })
-                            import hashlib as _hashlib
-                            digest = _hashlib.sha256(payload_bytes).hexdigest()
+                            hasher = SHA256()
+                            digest = hasher.update(payload_bytes)
                             ok = rsa_small.verify(payload_bytes, sig, peer_pub)
                             ui_print('[sig] Receiver canonical fields (text):', reprompt=False)
                             ui_print(f"  type={mtype}", reprompt=False)

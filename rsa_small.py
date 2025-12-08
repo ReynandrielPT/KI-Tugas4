@@ -1,6 +1,6 @@
 import secrets
 from typing import Tuple, Dict, Any
-import hashlib
+from helper import SHA256
 
 def _egcd(a: int, b: int):
     if b == 0:
@@ -89,9 +89,12 @@ def sign(message: bytes, privkey: Tuple[int, int]) -> bytes:
     """
     RSA signature without padding (for educational use): s = H(m)^d mod n
     Uses SHA-256 for H(m). Returns signature bytes sized to modulus.
+    
     """
+    hasher = SHA256()
+    hex_digest = hasher.update(message)
+    h = bytes.fromhex(hex_digest)
     n, d = privkey
-    h = hashlib.sha256(message).digest()
     m = int.from_bytes(h, 'big')
     if m >= n:
         # Extremely unlikely with typical RSA sizes; but guard just in case
@@ -107,13 +110,14 @@ def verify(message: bytes, signature: bytes, pubkey: Tuple[int, int]) -> bool:
     """
     n, e = pubkey
     k = (n.bit_length() + 7) // 8
-    # Normalize signature length
+    
     s = int.from_bytes(signature.rjust(k, b'\x00')[:k], 'big')
     recovered = pow(s, e, n)
     rec_bytes = recovered.to_bytes(k, 'big')
-    # Compare to SHA-256 digest (right-aligned within modulus size)
-    h = hashlib.sha256(message).digest()
-    # Right-align h to k bytes for comparison symmetry
+    hasher = SHA256()
+    
+    h = bytes.fromhex(hasher.update(message))
+    
     h_int = int.from_bytes(h, 'big')
     return recovered == h_int
 
